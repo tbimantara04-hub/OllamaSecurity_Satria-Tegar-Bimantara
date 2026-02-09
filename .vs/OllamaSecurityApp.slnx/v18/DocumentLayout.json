@@ -1,0 +1,139 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\OllamaSecurityApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D7787B19-789E-404C-8711-1E748EF24292}|OllamaSecurityApp\\OllamaSecurityApp.csproj|d:\\ollamasecurityapp\\ollamasecurityapp\\wwwroot\\chat.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D7787B19-789E-404C-8711-1E748EF24292}|OllamaSecurityApp\\OllamaSecurityApp.csproj|solutionrelative:ollamasecurityapp\\wwwroot\\chat.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7787B19-789E-404C-8711-1E748EF24292}|OllamaSecurityApp\\OllamaSecurityApp.csproj|d:\\ollamasecurityapp\\ollamasecurityapp\\wwwroot\\app.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{D7787B19-789E-404C-8711-1E748EF24292}|OllamaSecurityApp\\OllamaSecurityApp.csproj|solutionrelative:ollamasecurityapp\\wwwroot\\app.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7787B19-789E-404C-8711-1E748EF24292}|OllamaSecurityApp\\OllamaSecurityApp.csproj|d:\\ollamasecurityapp\\ollamasecurityapp\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D7787B19-789E-404C-8711-1E748EF24292}|OllamaSecurityApp\\OllamaSecurityApp.csproj|solutionrelative:ollamasecurityapp\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7787B19-789E-404C-8711-1E748EF24292}|OllamaSecurityApp\\OllamaSecurityApp.csproj|d:\\ollamasecurityapp\\ollamasecurityapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D7787B19-789E-404C-8711-1E748EF24292}|OllamaSecurityApp\\OllamaSecurityApp.csproj|solutionrelative:ollamasecurityapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7787B19-789E-404C-8711-1E748EF24292}|OllamaSecurityApp\\OllamaSecurityApp.csproj|d:\\ollamasecurityapp\\ollamasecurityapp\\ollamasecurityapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{D7787B19-789E-404C-8711-1E748EF24292}|OllamaSecurityApp\\OllamaSecurityApp.csproj|solutionrelative:ollamasecurityapp\\ollamasecurityapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7787B19-789E-404C-8711-1E748EF24292}|OllamaSecurityApp\\OllamaSecurityApp.csproj|d:\\ollamasecurityapp\\ollamasecurityapp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{D7787B19-789E-404C-8711-1E748EF24292}|OllamaSecurityApp\\OllamaSecurityApp.csproj|solutionrelative:ollamasecurityapp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D7787B19-789E-404C-8711-1E748EF24292}|OllamaSecurityApp\\OllamaSecurityApp.csproj|d:\\ollamasecurityapp\\ollamasecurityapp\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{D7787B19-789E-404C-8711-1E748EF24292}|OllamaSecurityApp\\OllamaSecurityApp.csproj|solutionrelative:ollamasecurityapp\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "chat.html",
+              "DocumentMoniker": "D:\\OllamaSecurityApp\\OllamaSecurityApp\\wwwroot\\chat.html",
+              "RelativeDocumentMoniker": "OllamaSecurityApp\\wwwroot\\chat.html",
+              "ToolTip": "D:\\OllamaSecurityApp\\OllamaSecurityApp\\wwwroot\\chat.html",
+              "RelativeToolTip": "OllamaSecurityApp\\wwwroot\\chat.html",
+              "ViewState": "AgIAAPoAAAAAAAAAAAAIwAsBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-02-09T03:29:52.396Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "app.js",
+              "DocumentMoniker": "D:\\OllamaSecurityApp\\OllamaSecurityApp\\wwwroot\\app.js",
+              "RelativeDocumentMoniker": "OllamaSecurityApp\\wwwroot\\app.js",
+              "ToolTip": "D:\\OllamaSecurityApp\\OllamaSecurityApp\\wwwroot\\app.js",
+              "RelativeToolTip": "OllamaSecurityApp\\wwwroot\\app.js",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAgwB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-09T03:10:25.55Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "index.html",
+              "DocumentMoniker": "D:\\OllamaSecurityApp\\OllamaSecurityApp\\wwwroot\\index.html",
+              "RelativeDocumentMoniker": "OllamaSecurityApp\\wwwroot\\index.html",
+              "ToolTip": "D:\\OllamaSecurityApp\\OllamaSecurityApp\\wwwroot\\index.html",
+              "RelativeToolTip": "OllamaSecurityApp\\wwwroot\\index.html",
+              "ViewState": "AgIAACkAAAAAAAAAAAAIwDoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-02-09T02:19:54.54Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "OllamaSecurityApp",
+              "DocumentMoniker": "D:\\OllamaSecurityApp\\OllamaSecurityApp\\OllamaSecurityApp.csproj",
+              "RelativeDocumentMoniker": "OllamaSecurityApp\\OllamaSecurityApp.csproj",
+              "ToolTip": "D:\\OllamaSecurityApp\\OllamaSecurityApp\\OllamaSecurityApp.csproj",
+              "RelativeToolTip": "OllamaSecurityApp\\OllamaSecurityApp.csproj",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAcwBUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-02-09T01:55:56.971Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\OllamaSecurityApp\\OllamaSecurityApp\\Program.cs",
+              "RelativeDocumentMoniker": "OllamaSecurityApp\\Program.cs",
+              "ToolTip": "D:\\OllamaSecurityApp\\OllamaSecurityApp\\Program.cs",
+              "RelativeToolTip": "OllamaSecurityApp\\Program.cs",
+              "ViewState": "AgIAAMwAAAAAMzMzMzPzv+MAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-09T01:45:24.916Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "D:\\OllamaSecurityApp\\OllamaSecurityApp\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "OllamaSecurityApp\\appsettings.Development.json",
+              "ToolTip": "D:\\OllamaSecurityApp\\OllamaSecurityApp\\appsettings.Development.json",
+              "RelativeToolTip": "OllamaSecurityApp\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-09T01:43:16.024Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\OllamaSecurityApp\\OllamaSecurityApp\\appsettings.json",
+              "RelativeDocumentMoniker": "OllamaSecurityApp\\appsettings.json",
+              "ToolTip": "D:\\OllamaSecurityApp\\OllamaSecurityApp\\appsettings.json",
+              "RelativeToolTip": "OllamaSecurityApp\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-09T01:43:12.178Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

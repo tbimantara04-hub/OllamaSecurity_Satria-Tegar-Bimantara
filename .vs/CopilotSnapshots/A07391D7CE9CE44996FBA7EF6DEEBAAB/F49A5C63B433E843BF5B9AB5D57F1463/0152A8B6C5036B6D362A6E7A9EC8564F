@@ -1,0 +1,118 @@
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+using OllamaSharp; // Wajib ada
+using Microsoft.AspNetCore.RateLimiting;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.Authorization;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Http.Timeouts;
+// Pastikan ini ditambahkan untuk Swagger
+using Microsoft.OpenApi.Models;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// --- 1. SERVICE REGISTRATION ---
+
+// Ambil konfigurasi dengan null-check agar tidak error CS8602
+var ollamaUrl = builder.Configuration["Ollama:BaseUrl"] ?? "http://localhost:11434";
+builder.Services.AddOllamaApiClient(new Uri(ollamaUrl));
+
+// Setup Swagger (Sesuai tugas No. 2 untuk testing)
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(c => {
+	c.SwaggerDoc("v1", new OpenApiInfo { Title = "Ollama Security API", Version = "v1" });
+});
+
+// Setup JWT
+var jwtKey = builder.Configuration["Jwt:Key"] ?? "KunciRahasiaGarraMin32Karakter!!123";
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+	.AddJwtBearer(options => {
+		options.TokenValidationParameters = new TokenValidationParameters
+		{
+			ValidateIssuer = true,
+			ValidateAudience = true,
+			ValidateLifetime = true,
+			ValidIssuer = builder.Configuration["Jwt:Issuer"],
+			ValidAudience = builder.Configuration["Jwt:Audience"],
+			IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
+		};
+	});
+
+builder.Services.AddAuthorization();
+
+builder.Services.AddRateLimiter(options => {
+	options.AddFixedWindowLimiter("ChatPolicy", opt => {
+		opt.PermitLimit = 5;
+		opt.Window = TimeSpan.FromSeconds(30);
+	});
+});
+
+builder.Services.AddRequestTimeouts(options => {
+	options.AddPolicy("OllamaTimeout", TimeSpan.FromSeconds(60));
+});
+
+builder.Services.AddControllers();
+builder.Services.AddRazorPages();
+
+var app = builder.Build();
+
+// --- 2. MIDDLEWARE ---
+
+if (app.Environment.IsDevelopment())
+{
+	app.UseSwagger();
+	app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Ollama API v1"));
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+app.UseRouting();
+app.UseAuthentication();
+app.UseAuthorization();
+app.UseRateLimiter();
+app.UseRequestTimeouts();
+
+app.MapRazorPages();
+
+// --- 3. ENDPOINTS ---
+
+app.MapPost("/api/login", [AllowAnonymous] (UserLoginRequest model, IConfiguration config) => {
+	if (model.Username == "garra" && model.Password == "password123")
+	{
+		var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(config["Jwt:Key"]!));
+		var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+		var token = new JwtSecurityToken(
+			issuer: config["Jwt:Issuer"],
+			audience: config["Jwt:Audience"],
+			expires: DateTime.Now.AddHours(2),
+			signingCredentials: creds
+		);
+		return Results.Ok(new { token = new JwtSecurityTokenHandler().WriteToken(token) });
+	}
+	return Results.Unauthorized();
+});
+
+// Poin 2: Pull Model
+app.MapPost("/api/pull", async (string modelName, IOllamaApiClient ollama) => {
+	await foreach (var status in ollama.PullModelAsync(modelName))
+	{
+		Console.WriteLine($"Progress: {status.Percent}%");
+	}
+	return Results.Ok($"Model {modelName} ready.");
+});
+
+// Poin 3 & 5: Chat (Koreksi nama method OllamaSharp terbaru)
+app.MapPost("/api/chat", [Authorize] async (ChatRequest request, IOllamaApiClient ollama) => {
+	// Di OllamaSharp terbaru, gunakan GenerateCompletionAsync atau ChatAsync
+	var response = await ollama.GenerateCompletionAsync(request.Prompt, null);
+	return Results.Ok(new { answer = response.Response });
+})
+.RequireRateLimiting("ChatPolicy")
+.WithRequestTimeout("OllamaTimeout");
+
+app.Run();
+
+public record UserLoginRequest(string Username, string Password);
+public record ChatRequest(string Prompt);

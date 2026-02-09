@@ -1,0 +1,267 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <title>AI Assistant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <style>
+                /* =====================
+           THEME VARIABLES
+        ===================== */
+                :root {
+                    --bg: #f8fafc;
+                    --panel: #ffffff;
+                    --border: #e2e8f0;
+                    --text: #0f172a;
+                    --muted: #64748b;
+                    --user: #2563eb;
+                    --ai: #16a34a;
+                }
+
+                [data-theme="dark"] {
+                    --bg: #0f172a;
+                    --panel: #020617;
+                    --border: #1e293b;
+                    --text: #e5e7eb;
+                    --muted: #94a3b8;
+                    --user: #2563eb;
+                    --ai: #16a34a;
+                }
+
+                /* =====================
+           BASE
+        ===================== */
+                * {
+                    box-sizing: border-box;
+                }
+
+                body {
+                    margin: 0;
+                    height: 100vh;
+                    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+                    background: var(--bg);
+                    color: var(--text);
+                    display: flex;
+                    flex-direction: column;
+                }
+
+                /* =====================
+           HEADER
+        ===================== */
+                header {
+                    height: 56px;
+                    background: var(--panel);
+                    border-bottom: 1px solid var(--border);
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding: 0 20px;
+                }
+
+                    header .left {
+                        font-weight: 600;
+                    }
+
+                    header .right {
+                        display: flex;
+                        gap: 10px;
+                    }
+
+                    header button {
+                        background: transparent;
+                        border: 1px solid var(--border);
+                        color: var(--text);
+                        padding: 6px 12px;
+                        border-radius: 8px;
+                        cursor: pointer;
+                    }
+
+                /* =====================
+           CHAT AREA
+        ===================== */
+                #chat {
+                    flex: 1;
+                    padding: 24px;
+                    overflow-y: auto;
+                }
+
+                /* =====================
+           MESSAGE
+        ===================== */
+                .msg {
+                    max-width: 720px;
+                    padding: 14px 16px;
+                    margin-bottom: 16px;
+                    border-radius: 12px;
+                    white-space: pre-wrap;
+                    line-height: 1.6;
+                }
+
+                .user {
+                    background: var(--user);
+                    color: white;
+                    margin-left: auto;
+                    border-bottom-right-radius: 4px;
+                }
+
+                .bot {
+                    background: var(--panel);
+                    border: 1px solid var(--border);
+                }
+
+                .loading {
+                    color: var(--muted);
+                    font-style: italic;
+                }
+
+                /* =====================
+           INPUT
+        ===================== */
+                footer {
+                    padding: 16px 20px;
+                    border-top: 1px solid var(--border);
+                    background: var(--panel);
+                    display: flex;
+                    gap: 12px;
+                }
+
+                textarea {
+                    flex: 1;
+                    height: 44px;
+                    resize: none;
+                    border-radius: 10px;
+                    border: 1px solid var(--border);
+                    padding: 10px 12px;
+                    background: var(--bg);
+                    color: var(--text);
+                }
+
+                button.send {
+                    background: var(--user);
+                    color: white;
+                    border: none;
+                    padding: 0 20px;
+                    border-radius: 10px;
+                    cursor: pointer;
+                }
+
+                    button.send:disabled {
+                        opacity: .6;
+                    }
+
+                /* =====================
+           SCROLLBAR (optional)
+        ===================== */
+                ::-webkit-scrollbar {
+                    width: 8px;
+                }
+
+                ::-webkit-scrollbar-thumb {
+                    background: var(--border);
+                    border-radius: 8px;
+                }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="left">🤖 AI Assistant</div>
+        <div class="right">
+            <button onclick="toggleTheme()">🌓</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <div id="chat"></div>
+
+    <footer>
+        <textarea id="prompt" placeholder="Ketik pesan..."></textarea>
+        <button class="send" onclick="send()">Kirim</button>
+    </footer>
+
+    <script>
+        /* =====================
+           THEME HANDLER
+        ===================== */
+        const root = document.documentElement;
+        const savedTheme = localStorage.getItem("theme") || "light";
+        root.setAttribute("data-theme", savedTheme);
+
+        function toggleTheme() {
+            const current = root.getAttribute("data-theme");
+            const next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            localStorage.setItem("theme", next);
+        }
+
+        /* =====================
+           AUTH
+        ===================== */
+        const token = localStorage.getItem("token");
+        if (!token) location.href = "/";
+
+        /* =====================
+           CHAT LOGIC
+        ===================== */
+        const chat = document.getElementById("chat");
+        const textarea = document.getElementById("prompt");
+
+        function add(text, cls) {
+            const div = document.createElement("div");
+            div.className = "msg " + cls;
+            div.textContent = text;
+            chat.appendChild(div);
+            chat.scrollTop = chat.scrollHeight;
+            return div;
+        }
+
+        async function send() {
+            const text = textarea.value.trim();
+            if (!text) return;
+
+            textarea.value = "";
+            add(text, "user");
+
+            const loading = add("AI sedang berpikir...", "bot loading");
+
+            try {
+                const res = await fetch("/api/chat", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + token
+                    },
+                    body: JSON.stringify({ prompt: text })
+                });
+
+                if (res.status === 401) {
+                    alert("Session habis");
+                    logout();
+                    return;
+                }
+
+                const data = await res.json();
+                loading.textContent = data.answer;
+
+            } catch (e) {
+                loading.textContent = "❌ " + e.message;
+            }
+        }
+
+        textarea.addEventListener("keydown", e => {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                send();
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem("token");
+            location.href = "/";
+        }
+    </script>
+
+</body>
+</html>
